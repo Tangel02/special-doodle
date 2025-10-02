@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inicio - Mi Tienda</title>
+  <style>
+    /* ---------- RESET ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f4f9;
+      color: #333;
+    }
+
+    /* ---------- NAV ---------- */
+    nav {
+      background: #222;
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff9800;
+    }
+
+    nav a.active {
+      color: gray;
+      pointer-events: none;
+      cursor: default;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      position: relative;
+      text-align: center;
+      color: white;
+    }
+
+    header img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      filter: brightness(70%);
+    }
+
+    header .overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+    }
+
+    /* ---------- SECCIÓN CATEGORÍAS ---------- */
+    main {
+      padding: 40px 20px;
+    }
+
+    section {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    section h2 {
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+    }
+
+    .grid {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      width: 200px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    /* ---------- MENSAJE DINÁMICO ---------- */
+    #mensaje-dinamico {
+      text-align: center;
+      font-size: 1.2rem;
+      margin: 30px 0;
+      font-weight: bold;
+      color: #ff5722;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    footer a {
+      color: #ff9800;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav>
+    <ul>
+      <li><a href="index.html" id="link-inicio">Inicio</a></li>
+      <li><a href="registro.html">Registro</a></li>
+      <li><a href="quienes-somos.html">Quiénes somos</a></li>
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="carrito.html">Carrito</a></li>
+      <li><a href="busqueda.html">Búsqueda</a></li>
+    </ul>
+  </nav>
+
+  <!-- HEADER -->
+  <header>
+    <img src="img/banner.jpg" alt="Banner promocional de la tienda">
+    <div class="overlay">
+      <h1>Bienvenido a Mi Tienda</h1>
+      <p>Tu lugar ideal para encontrar lo que necesitas</p>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <!-- SECCIÓN CATEGORÍAS -->
+    <section>
+      <h2>Categorías destacadas</h2>
+      <div class="grid">
+        <div class="card">
+          <img src="img1/inicio/ROPA_11zon.jpg" alt="Categoría de Ropa - Camisetas y pantalones">
+          <h3>Ropa</h3>
+        </div>
+        <div class="card">
+          <img src="img1/inicio/ELECTRONICA.jpg" alt="Categoría de Electrónica - Gadgets y dispositivos">
+          <h3>Electrónica</h3>
+        </div>
+        <div class="card">
+          <img src="img1/inicio/ACCESORIOS_11zon.jpg" alt="Categoría de Accesorios - Bolsos, relojes y más">
+          <h3>Accesorios</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENSAJE DINÁMICO -->
+    <p id="mensaje-dinamico"></p>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Mi Tienda - Todos los derechos reservados</p>
+    <div class="social">
+      <a href="javascript:void(0)">Facebook</a> | 
+      <a href="javascript:void(0)">Instagram</a> | 
+      <a href="javascript:void(0)">Twitter</a>
+    </div>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    // Mensajes dinámicos
+    const mensajes = [
+      "¡Envíos gratis en compras mayores a $500!",
+      "🔥 Nuevos productos en Electrónica",
+      "👕 Descuentos del 20% en Ropa"
+    ];
+
+    let i = 0;
+    setInterval(() => {
+      document.getElementById("mensaje-dinamico").innerText = mensajes[i];
+      i = (i + 1) % mensajes.length;
+    }, 3000);
+
+    // Detectar la página actual y desactivar link de "Inicio"
+    const paginaActual = window.location.pathname.split("/").pop(); 
+    const linkInicio = document.getElementById("link-inicio");
+    if (paginaActual === "index.html" || paginaActual === "") {
+      linkInicio.classList.add("active");
+    }
+  </script>
+</body>
+</html>
